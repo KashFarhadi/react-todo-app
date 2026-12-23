@@ -5,7 +5,7 @@ import Header from './components/layout/Header'
 import Todos from './components/Todos';
 import AddTodo from './components/AddTodo';
 import About from './components/pages/About';
-import uuid from 'uuid';
+import { v4 as uuidv4 } from 'uuid';
 import axios from 'axios';
 
 class App extends Component {
@@ -49,7 +49,7 @@ class App extends Component {
       completed: false
     })
       .then(res => { 
-        res.data.id = uuid.v4()
+        res.data.id = uuidv4()
         this.setState({
         todos:
           [res.data, ...this.state.todos]
